@@ -1,0 +1,3 @@
+modele,run_id,model_uri,registry,test_accuracy,test_precision,test_recall,test_f1_score,test_roc_auc
+RandomForest,9925b6f47189479ea6fb154e47c33501,models:/m-4b90c265b9f44d3fb7deecdef69b57d3,telco-churn-best-model v1,0.7551,0.526,0.7834,0.6294,0.8416
+LogisticRegression,-,-,non enregistré,0.7445,0.5123,0.7807,0.6186,0.8396

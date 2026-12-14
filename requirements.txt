@@ -1,6 +1,6 @@
 # Python 3.12
 mlflow==3.18.1
 optuna==5.1.0
-scikit-learn==1.7.2   # >= 1.8 n'accepte plus le paramètre penalty de LogisticRegression
+scikit-learn==1.7.2   # penalty de LogisticRegression refusé par les versions récentes (1.10 testée)
 pandas==3.1.2
 matplotlib==3.11.2
