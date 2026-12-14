@@ -1,0 +1,18 @@
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Données et suivi MLflow locaux (régénérés par les scripts / le serveur)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.spyproject/
