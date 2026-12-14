@@ -45,15 +45,17 @@ pip install -r requirements.txt
 ```
 
 > **Version de scikit-learn** : le TP impose `penalty="l2"` pour la Logistic Regression.
-> Ce paramètre n'est plus accepté à partir de scikit-learn 1.8, d'où la version **1.7.2**.
+> Ce paramètre a été retiré dans les versions récentes de scikit-learn (refusé par la 1.10 testée),
+> d'où la version **1.7.2**.
 
 ## 2. Configuration du serveur MLflow
 
 Le serveur utilise une base **SQLite** (nécessaire pour le Model Registry) et un dossier local
-pour les artéfacts. À lancer depuis la racine du dépôt, dans un terminal dédié :
+pour les artéfacts. À lancer depuis la racine du dépôt, dans un terminal dédié. `--workers 1` évite,
+sous Windows, des blocages d'accès concurrents à la base SQLite (requêtes en timeout) :
 
 ```bash
-mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000
+mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts --host 127.0.0.1 --port 5000 --workers 1
 ```
 
 Interface : <http://127.0.0.1:5000>. Les scripts s'y connectent avec :
