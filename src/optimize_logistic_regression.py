@@ -4,6 +4,8 @@ Organisation MLflow :
 - un run parent « study_LogisticRegression » pour l'étude Optuna ;
 - un run enfant (nested) « trial_<n> » par trial.
 """
+from pathlib import Path
+
 import mlflow
 import mlflow.sklearn
 import optuna
@@ -17,6 +19,7 @@ from evaluation import EXPERIMENT_NAME, TRACKING_URI, compute_metrics, save_plot
 N_TRIALS = 30
 STUDY_NAME = "study_LogisticRegression"
 MODEL_NAME = "LogisticRegression"
+RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
 
 X_train, X_val, X_test, y_train, y_val, y_test = get_datasets()
 
@@ -58,6 +61,8 @@ def objective(trial):
         for path in save_plots(y_val, y_pred, y_proba, f"LR trial {trial.number}"):
             mlflow.log_artifact(path, artifact_path="plots")
 
+    # Évolution du F1-score au fil des trials, visible sur le run parent
+    mlflow.log_metric("trial_f1_score", metriques["f1_score"], step=trial.number)
     return metriques["f1_score"]
 
 
@@ -76,6 +81,14 @@ def main():
             sampler=optuna.samplers.TPESampler(seed=RANDOM_STATE))
         study.optimize(objective, n_trials=N_TRIALS, n_jobs=1)
 
+        # Résumé du meilleur trial sur le run parent
+        mlflow.log_params({f"best_{k}": str(v) for k, v in study.best_params.items()})
+        mlflow.log_metrics({"best_f1_score": study.best_value,
+                            "best_trial_number": study.best_trial.number})
+        RESULTS_DIR.mkdir(exist_ok=True)
+        csv_path = RESULTS_DIR / "optuna_trials_logistic_regression.csv"
+        study.trials_dataframe().to_csv(csv_path, index=False)
+        mlflow.log_artifact(str(csv_path))
 
     print(f"Meilleur trial : {study.best_trial.number}  F1 = {study.best_value:.4f}")
     print("Meilleurs hyperparamètres :", study.best_params)
